@@ -1,0 +1,75 @@
+### 1. Логін як accountant
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "accountant",
+  "password": "password"
+}
+
+###
+
+### 2. Логін як admin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password"
+}
+
+###
+
+### 3. Список працівників (ADMIN)
+GET http://localhost:8080/api/employees
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3ODYwOTMxMiwiZXhwIjoxNzc4NjEyOTEyfQ.F_pHUQ252IsH4r7DXoMEnMOzBgaFgkOInfCqSPlhkbs
+
+###
+
+### 4. Додати бонус працівнику id=1 (ACCOUNTANT)
+POST http://localhost:8080/api/bonus
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhY2NvdW50YW50IiwiaWF0IjoxNzc4NjA4MjExLCJleHAiOjE3Nzg2MTE4MTF9.2F7JLpTJyZ7WtUFFSFew9JHniXlXvlTE9dTPq-RLRP0
+
+{
+  "employeeId": 1,
+  "amount": 5000,
+  "reason": "Performance bonus"
+}
+
+###
+
+### 5. Розрахувати зарплату працівника id=1 (ACCOUNTANT)
+POST http://localhost:8080/api/payroll/calculate/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhY2NvdW50YW50IiwiaWF0IjoxNzc4NjA4MjExLCJleHAiOjE3Nzg2MTE4MTF9.2F7JLpTJyZ7WtUFFSFew9JHniXlXvlTE9dTPq-RLRP0
+
+###
+
+### 6. Всі нарахування (ACCOUNTANT)
+GET http://localhost:8080/api/payroll
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhY2NvdW50YW50IiwiaWF0IjoxNzc4NjA4MjExLCJleHAiOjE3Nzg2MTE4MTF9.2F7JLpTJyZ7WtUFFSFew9JHniXlXvlTE9dTPq-RLRP0
+
+###
+
+### 7. Нарахування працівника id=1 (ACCOUNTANT)
+GET http://localhost:8080/api/payroll/employee/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhY2NvdW50YW50IiwiaWF0IjoxNzc4NjA4MjExLCJleHAiOjE3Nzg2MTE4MTF9.2F7JLpTJyZ7WtUFFSFew9JHniXlXvlTE9dTPq-RLRP0
+
+###
+
+### 8. Бонуси працівника id=1 (ACCOUNTANT)
+GET http://localhost:8080/api/bonus/employee/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhY2NvdW50YW50IiwiaWF0IjoxNzc4NjA4MjExLCJleHAiOjE3Nzg2MTE4MTF9.2F7JLpTJyZ7WtUFFSFew9JHniXlXvlTE9dTPq-RLRP0
+
+###
+
+### 9. Тест безпеки - без токена (403)
+POST http://localhost:8080/api/payroll/calculate/1
+
+###
+
+### 10. Розрахувати зарплату працівника id=2 (ACCOUNTANT)
+POST http://localhost:8080/api/payroll/calculate/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhY2NvdW50YW50IiwiaWF0IjoxNzc4NjA4MjExLCJleHAiOjE3Nzg2MTE4MTF9.2F7JLpTJyZ7WtUFFSFew9JHniXlXvlTE9dTPq-RLRP0
+
+###
